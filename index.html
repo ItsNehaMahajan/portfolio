@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neha Mahajan — Full Stack Developer</title>
+<meta name="description" content="Neha Mahajan — Full Stack Developer. Spring Boot, Java, React, Python, MySQL. Based in Pune, India.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg:      #0c0a07;
+  --bg2:     #131008;
+  --accent:  #f59e0b;
+  --accent2: #fbbf24;
+  --accent3: #fde68a;
+  --accent4: #f97316;
+  --text:    #fdf8f0;
+  --text2:   #b8a98a;
+  --text3:   #7a6d55;
+  --border:  rgba(245,158,11,0.15);
+  --border2: rgba(245,158,11,0.32);
+  --card:    rgba(245,158,11,0.06);
+  --glow:    rgba(245,158,11,0.12);
+}
+
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+.grid-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: linear-gradient(rgba(245,158,11,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+.glow-orb { position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; }
+.glow-1 { width: 700px; height: 700px; background: rgba(245,158,11,0.09); top: -250px; right: -150px; }
+.glow-2 { width: 450px; height: 450px; background: rgba(249,115,22,0.07); bottom: 10%; left: -120px; }
+.glow-3 { width: 300px; height: 300px; background: rgba(245,158,11,0.06); top: 50%; left: 40%; }
+
+main { position: relative; z-index: 1; }
+
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 5rem; background: rgba(12,10,7,0.88); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1px solid var(--border); }
+.nav-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.25rem; color: var(--accent2); letter-spacing: 0.01em; text-decoration: none; font-style: italic; }
+.nav-links { display: flex; gap: 2.5rem; align-items: center; }
+.nav-links a { color: var(--text2); text-decoration: none; font-size: 0.875rem; font-weight: 400; letter-spacing: 0.02em; transition: color 0.2s; }
+.nav-links a:hover { color: var(--accent2); }
+.nav-resume { padding: 0.5rem 1.25rem !important; border-radius: 100px; border: 1px solid var(--border2) !important; color: var(--accent2) !important; }
+.nav-resume:hover { background: var(--card) !important; }
+
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 9rem 5rem 5rem; position: relative; }
+.hero-inner { max-width: 860px; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; color: var(--accent2); text-transform: uppercase; border: 1px solid var(--border2); padding: 6px 16px; border-radius: 100px; background: rgba(245,158,11,0.08); margin-bottom: 2.25rem; }
+.hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); flex-shrink: 0; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero-name { font-family: 'Playfair Display', serif; font-size: clamp(3.8rem, 9vw, 7rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.2em; }
+.hero-name em { font-style: italic; color: var(--accent2); }
+.hero-role { font-family: 'Lora', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-style: italic; color: var(--text3); margin-bottom: 1.75rem; }
+.hero-desc { font-size: 1.05rem; color: var(--text2); max-width: 540px; font-weight: 300; line-height: 1.85; margin-bottom: 2.75rem; }
+.hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 0.9rem 2.25rem; border-radius: 100px; background: linear-gradient(135deg, var(--accent), var(--accent4)); color: #0c0a07; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; text-decoration: none; transition: all 0.25s; box-shadow: 0 0 30px rgba(245,158,11,0.25); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 45px rgba(245,158,11,0.4); }
+.btn-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 0.9rem 2.25rem; border-radius: 100px; background: transparent; color: var(--text2); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 400; text-decoration: none; transition: all 0.2s; border: 1px solid var(--border2); }
+.btn-secondary:hover { color: var(--accent2); border-color: var(--accent); background: var(--card); }
+
+.hero-scroll { position: absolute; bottom: 3rem; left: 5rem; display: flex; align-items: center; gap: 14px; color: var(--text3); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.scroll-line { width: 48px; height: 1px; background: var(--text3); }
+
+.divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border2), transparent); margin: 0 5rem; position: relative; z-index: 1; }
+
+section { padding: 6.5rem 5rem; max-width: 1140px; margin: 0 auto; }
+.section-label { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.6rem; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; color: var(--text); margin-bottom: 3.5rem; }
+.section-title em { font-style: italic; color: var(--accent2); }
+
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: start; }
+.about-text { font-family: 'Lora', serif; font-size: 1rem; color: var(--text2); line-height: 1.9; }
+.about-text p + p { margin-top: 1.25rem; }
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; transition: all 0.2s; }
+.stat-card:hover { border-color: var(--border2); background: rgba(245,158,11,0.1); }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; color: var(--accent2); letter-spacing: -0.03em; }
+.stat-label { font-size: 0.82rem; color: var(--text3); margin-top: 4px; }
+
+/* EDUCATION */
+.edu-grid { display: flex; flex-direction: column; gap: 1.25rem; }
+.edu-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 2rem 2.25rem; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; transition: all 0.2s; }
+.edu-card:hover { border-color: var(--border2); background: rgba(245,158,11,0.09); }
+.edu-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.edu-degree { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+.edu-school { font-size: 0.9rem; color: var(--accent2); font-weight: 500; margin-bottom: 0.2rem; }
+.edu-loc { font-size: 0.82rem; color: var(--text3); }
+.edu-year { font-family: 'Lora', serif; font-style: italic; font-size: 0.88rem; color: var(--text3); text-align: right; white-space: nowrap; padding-top: 4px; }
+
+/* EXPERIENCE */
+.exp-timeline { display: flex; flex-direction: column; gap: 0; }
+.exp-item { display: grid; grid-template-columns: 160px 1fr; gap: 0 2.5rem; position: relative; }
+.exp-item:not(:last-child) { padding-bottom: 2.5rem; }
+.exp-line { position: absolute; left: 159px; top: 12px; bottom: 0; width: 1px; background: var(--border2); }
+.exp-date { font-family: 'Lora', serif; font-style: italic; font-size: 0.85rem; color: var(--text3); padding-top: 2px; text-align: right; line-height: 1.6; }
+.exp-dot { position: absolute; left: 153px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 0 12px rgba(245,158,11,0.5); }
+.exp-body { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem 1.75rem; transition: all 0.2s; }
+.exp-body:hover { border-color: var(--border2); }
+.exp-role { font-family: 'Playfair Display', serif; font-size: 1.08rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+.exp-company { font-size: 0.88rem; color: var(--accent2); font-weight: 500; margin-bottom: 0.85rem; }
+.exp-desc { font-family: 'Lora', serif; font-size: 0.9rem; color: var(--text2); line-height: 1.75; }
+
+/* SKILLS */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+.skill-group { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem; transition: all 0.2s; }
+.skill-group:hover { border-color: var(--border2); transform: translateY(-3px); }
+.skill-group-title { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent2); margin-bottom: 1rem; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.skill-tag { font-size: 0.8rem; padding: 5px 13px; border-radius: 100px; border: 1px solid var(--border); color: var(--text2); background: rgba(12,10,7,0.5); transition: all 0.15s; }
+.skill-tag:hover { border-color: var(--accent); color: var(--accent2); }
+
+/* PROJECTS */
+.projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+.project-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; transition: all 0.25s; position: relative; overflow: hidden; text-decoration: none; display: block; }
+.project-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--glow), transparent); opacity: 0; transition: opacity 0.25s; }
+.project-card:hover { border-color: var(--border2); transform: translateY(-4px); }
+.project-card:hover::before { opacity: 1; }
+.project-icon { width: 46px; height: 46px; border-radius: 12px; background: rgba(245,158,11,0.12); border: 1px solid var(--border2); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.2rem; position: relative; }
+.project-title { font-family: 'Playfair Display', serif; font-size: 1.08rem; font-weight: 600; color: var(--text); margin-bottom: 0.6rem; }
+.project-desc { font-family: 'Lora', serif; font-size: 0.87rem; color: var(--text2); line-height: 1.7; margin-bottom: 1.2rem; }
+.project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+.tech-badge { font-size: 0.74rem; padding: 3px 10px; border-radius: 100px; background: rgba(245,158,11,0.1); border: 1px solid var(--border2); color: var(--accent3); }
+.project-arrow { position: absolute; top: 1.4rem; right: 1.4rem; color: var(--text3); font-size: 1rem; transition: transform 0.2s, color 0.2s; }
+.project-card:hover .project-arrow { transform: translate(3px,-3px); color: var(--accent2); }
+
+/* CERTIFICATIONS */
+.certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem 1.6rem; display: flex; align-items: center; gap: 1rem; transition: all 0.2s; }
+.cert-card:hover { border-color: var(--border2); background: rgba(245,158,11,0.09); }
+.cert-icon { font-size: 1.4rem; flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(245,158,11,0.1); border-radius: 10px; border: 1px solid var(--border2); }
+.cert-name { font-size: 0.88rem; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+.cert-issuer { font-size: 0.78rem; color: var(--text3); }
+
+/* CONTACT */
+.contact-inner { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 4.5rem; text-align: center; position: relative; overflow: hidden; }
+.contact-glow { position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(245,158,11,0.1), transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+.contact-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; position: relative; }
+.contact-title em { font-style: italic; color: var(--accent2); }
+.contact-desc { font-family: 'Lora', serif; color: var(--text2); max-width: 420px; margin: 0 auto 2.75rem; position: relative; font-size: 1rem; line-height: 1.75; font-style: italic; }
+.contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; }
+.contact-link { display: inline-flex; align-items: center; gap: 8px; padding: 0.8rem 1.75rem; border-radius: 100px; border: 1px solid var(--border2); color: var(--text2); text-decoration: none; font-size: 0.875rem; transition: all 0.2s; background: rgba(12,10,7,0.5); }
+.contact-link:hover { border-color: var(--accent); color: var(--accent2); background: var(--card); }
+
+footer { border-top: 1px solid var(--border); text-align: center; padding: 2rem; color: var(--text3); font-size: 0.8rem; position: relative; z-index: 1; font-family: 'Lora', serif; font-style: italic; }
+
+@keyframes fadeInUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+.hero-eyebrow{animation:fadeInUp 0.6s ease both}
+.hero-name{animation:fadeInUp 0.6s 0.1s ease both}
+.hero-role{animation:fadeInUp 0.6s 0.18s ease both}
+.hero-desc{animation:fadeInUp 0.6s 0.25s ease both}
+.hero-ctas{animation:fadeInUp 0.6s 0.32s ease both}
+
+@media (max-width: 960px) {
+  nav{padding:1rem 2rem} .hero{padding:8rem 2rem 4rem} .hero-scroll{left:2rem}
+  section{padding:4.5rem 2rem} .divider{margin:0 2rem}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .projects-grid{grid-template-columns:1fr}
+  .contact-inner{padding:3rem 2rem}
+  .exp-item{grid-template-columns:120px 1fr;gap:0 1.5rem}
+  .exp-line{left:119px} .exp-dot{left:113px}
+}
+@media (max-width: 600px) {
+  nav{padding:1rem 1.25rem} .nav-links{gap:1rem}
+  .hero{padding:7rem 1.25rem 4rem} .hero-scroll{left:1.25rem}
+  section{padding:3.5rem 1.25rem} .divider{margin:0 1.25rem}
+  .exp-item{grid-template-columns:1fr} .exp-date{text-align:left;margin-bottom:0.5rem}
+  .exp-dot,.exp-line{display:none}
+  .about-stats{grid-template-columns:1fr 1fr}
+  .edu-card{grid-template-columns:1fr}
+  .edu-year{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="glow-orb glow-1"></div>
+<div class="glow-orb glow-2"></div>
+<div class="glow-orb glow-3"></div>
+
+<nav>
+  <a href="#" class="nav-logo">Neha.</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <a href="Neha_Subhash_Mahajan_latest_Resume.pdf" download class="nav-resume">Resume ↓</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Full Stack Developer · Pune, India</div>
+    <h1 class="hero-name">Neha<br><em>Mahajan.</em></h1>
+    <p class="hero-role">Spring Boot · React · Java · Python · MySql</p>
+    <p class="hero-desc">Crafting elegant, real-world solutions from robust Java backends to pixel-perfect frontends. Passionate about clean code, modern design, and building things that matter.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="https://github.com/ItsNehaMahajan" target="_blank" rel="noopener" class="btn-secondary">GitHub ↗</a>
+      <a href="Neha_Subhash_Mahajan_latest_Resume.pdf" download class="btn-secondary">Download CV ↓</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span class="scroll-line"></span> scroll to explore</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title">Building things <em>that matter.</em></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a passionate Full Stack Developer with a love for crafting modern, clean interfaces and solving real-world problems. My journey spans from low-level C++ to cloud-ready Spring Boot applications deployed on Vercel.</p>
+      <p>With hands-on internship experience at Capgemini and R3 Systems, and 45+ repositories on GitHub, I'm constantly building and learning. Whether it's an AI-powered health PWA or a full vehicle rental platform — I love turning ideas into products.</p>
+      <p>Currently completing my BTech in Computer Engineering at R.C. Patel Institute of Technology, Shirpur, Maharashtra.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><div class="stat-num">45+</div><div class="stat-label">GitHub Repositories</div></div>
+      <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Internships Completed</div></div>
+      <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">Certifications</div></div>
+      <div class="stat-card"><div class="stat-num">6+</div><div class="stat-label">Projects Built</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <div class="section-title">Academic <em>journey.</em></div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div>
+        <div class="edu-icon">🎓</div>
+        <div class="edu-degree">BTech in Computer Engineering</div>
+        <div class="edu-school">R. C. Patel Institute of Technology</div>
+        <div class="edu-loc">Shirpur, Maharashtra</div>
+      </div>
+      <div class="edu-year">2022 – 2025</div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-icon">📐</div>
+        <div class="edu-degree">Diploma in Information Technology</div>
+        <div class="edu-school">Government Polytechnic Nashik</div>
+        <div class="edu-loc">Nashik, Maharashtra</div>
+      </div>
+      <div class="edu-year">2019 – 2022</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <div class="section-title">Where I've <em>worked.</em></div>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-line"></div>
+      <div class="exp-date">Jan 2025 –<br>Apr 2025</div>
+      <div class="exp-body">
+        <div class="exp-role">Full Stack Developer Intern</div>
+        <div class="exp-company">Capgemini</div>
+        <div class="exp-desc">Developed a robust web application using the Spring Boot framework, improving system responsiveness and overall user experience across key modules.</div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-date">Jan 2024 –<br>Feb 2024</div>
+      <div class="exp-body">
+        <div class="exp-role">Java Developer Intern</div>
+        <div class="exp-company">R3 Systems India Pvt. Ltd.</div>
+        <div class="exp-desc">Developed a web application using Spring MVC architecture to streamline user workflows and enhance core application functionality.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Tech Stack</div>
+  <div class="section-title">What I <em>work with.</em></div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Java</span><span class="skill-tag">Python</span>
+        <span class="skill-tag">JavaScript</span><span class="skill-tag">C++</span><span class="skill-tag">C</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Frontend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span>
+        <span class="skill-tag">React</span><span class="skill-tag">Bootstrap</span><span class="skill-tag">Thymeleaf</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Backend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Spring Boot</span><span class="skill-tag">Spring MVC</span>
+        <span class="skill-tag">Node.js</span><span class="skill-tag">REST APIs</span><span class="skill-tag">Hibernate/JPA</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Databases & Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">MySQL</span><span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">Git</span><span class="skill-tag">Vercel</span><span class="skill-tag">Postman</span>
+      </div>
+    </div>
+  </div>
+  <div class="skill-group">
+      <div class="skill-group-title">Platforma</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Claude ai</span><span class="skill-tag">Chatgpt</span>
+        <span class="skill-tag">Gemini</span><span class="skill-tag">Codex</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Featured Work</div>
+  <div class="section-title">Projects I've <em>built.</em></div>
+  <div class="projects-grid">
+    <a class="project-card" href="https://medscan-phi-green.vercel.app/" target="_blank" rel="noopener">
+      <div class="project-arrow">↗</div>
+      <div class="project-icon">🩺</div>
+      <div class="project-title">MedScan</div>
+      <div class="project-desc">AI-powered health PWA with real-time symptom analysis. Built responsive UI deployed as a Progressive Web App with fast load times and seamless UX.</div>
+      <div class="project-tech"><span class="tech-badge">AI APIs</span><span class="tech-badge">PWA</span><span class="tech-badge">JavaScript</span></div>
+    </a>
+    <a class="project-card" href="https://github.com/ItsNehaMahajan" target="_blank" rel="noopener">
+      <div class="project-arrow">↗</div>
+      <div class="project-icon">🚗</div>
+      <div class="project-title">Vehicle Rental System</div>
+      <div class="project-desc">Full-stack rental platform with JWT authentication, REST APIs, role-based dashboards, booking and vehicle listing modules, and session management.</div>
+      <div class="project-tech"><span class="tech-badge">Spring Boot</span><span class="tech-badge">Thymeleaf</span><span class="tech-badge">MySQL</span><span class="tech-badge">JWT</span></div>
+    </a>
+    <a class="project-card" href="https://github.com/ItsNehaMahajan" target="_blank" rel="noopener">
+      <div class="project-arrow">↗</div>
+      <div class="project-icon">💼</div>
+      <div class="project-title">Job Portal</div>
+      <div class="project-desc">Spring MVC backend with REST APIs and a responsive frontend. Features user registration, job search, and endpoints tested with Postman.</div>
+      <div class="project-tech"><span class="tech-badge">Spring MVC</span><span class="tech-badge">REST API</span><span class="tech-badge">HTML/CSS</span><span class="tech-badge">Postman</span></div>
+    </a>
+    <a class="project-card" href="https://github.com/ItsNehaMahajan/Insurance_Spring" target="_blank" rel="noopener">
+      <div class="project-arrow">↗</div>
+      <div class="project-icon">🔐</div>
+      <div class="project-title">Insurance Management System</div>
+      <div class="project-desc">Java Spring MVC platform for agents to manage policies via Hibernate/JPA and MySQL. Followed Agile practices for iterative delivery.</div>
+      <div class="project-tech"><span class="tech-badge">Spring MVC</span><span class="tech-badge">Hibernate</span><span class="tech-badge">MySQL</span><span class="tech-badge">JPA</span></div>
+    </a>
+    <a class="project-card" href="https://github.com/ItsNehaMahajan/Bank_Application_Spring" target="_blank" rel="noopener">
+      <div class="project-arrow">↗</div>
+      <div class="project-icon">🏦</div>
+      <div class="project-title">Bank Application</div>
+      <div class="project-desc">Full-featured banking app with account management, transactions, and secure authentication built with Spring Boot.</div>
+      <div class="project-tech"><span class="tech-badge">Spring Boot</span><span class="tech-badge">Java</span><span class="tech-badge">MySQL</span></div>
+    </a>
+    <a class="project-card" href="https://github.com/ItsNehaMahajan/Weather-Forecasting" target="_blank" rel="noopener">
+      <div class="project-arrow">↗</div>
+      <div class="project-icon">🌤️</div>
+      <div class="project-title">Weather Forecasting</div>
+      <div class="project-desc">Python-based weather app with real-time API integration and location-based forecasting intelligence.</div>
+      <div class="project-tech"><span class="tech-badge">Python</span><span class="tech-badge">API Integration</span></div>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Certifications & Achievements</div>
+  <div class="section-title">What I've <em>earned.</em></div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🏢</div>
+      <div><div class="cert-name">Full Stack Developer Internship</div><div class="cert-issuer">Capgemini</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🏢</div>
+      <div><div class="cert-name">Java Developer Internship</div><div class="cert-issuer">R3 Systems India Pvt. Ltd.</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">☕</div>
+      <div><div class="cert-name">JAVA Full Stack Certificate</div><div class="cert-issuer">Wipro TalentNext</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🐍</div>
+      <div><div class="cert-name">Python Programming Certificate</div><div class="cert-issuer">DataFlair</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">☁️</div>
+      <div><div class="cert-name">AWS Academy Cloud Foundations</div><div class="cert-issuer">Amazon Web Services</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-glow"></div>
+    <div class="contact-title">Let's work <em>together.</em></div>
+    <p class="contact-desc">Open to collaborations, internships, and full-time opportunities. I'd love to hear from you!</p>
+    <div class="contact-links">
+      <a href="mailto:nehasubhashmahajan@gmail.com" class="contact-link">✉ nehasubhashmahajan@gmail.com</a>
+      <a href="https://github.com/ItsNehaMahajan" target="_blank" rel="noopener" class="contact-link">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/neha-mahajan-858139241/" target="_blank" rel="noopener" class="contact-link">LinkedIn ↗</a>
+      <a href="Neha_Subhash_Mahajan_latest_Resume.pdf" download class="contact-link">Resume ↓</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><p>Crafted with care — Neha Mahajan · 2026</p></footer>
+
+</body>
+</html>
